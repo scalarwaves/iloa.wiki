@@ -31,5 +31,5 @@ Not implemented:
 
 API Limits:
 
-500/day
-10/minute
+- 500/day
+- 10/minute
