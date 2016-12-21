@@ -9,4 +9,5 @@
 - Most API functions from [Encyclopedia of Life](http://eol.org)
 - Alerts, Almanac, Astronomy, Conditions, Forecast, Geolookup, Hourly, Tide, and Webcams from [Weather Underground](http://www.wunderground.com)
 - Summaries and Full Articles from [Wikipedia](http://www.wikipedia.org)
+- Computations from [Wolfram|Alpha](http://www.wolframalpha.com)
 - Automatic rate-limiting for Weather Underground & Wolfram|Alpha
