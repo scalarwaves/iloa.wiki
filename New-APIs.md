@@ -1,6 +1,6 @@
 Adding new APIs to iloa is pretty straightforward. Look at the docs for [yargs](https://github.com/yargs/yargs) to understand the module format. Wikipedia has the simplest API, so it's a good example of how to implement a new module.
 
-- [wiki.js](https://github.com/drawnepicenter/iloa/blob/master/src/cmds/wiki.js)
+- [wp.js](https://github.com/drawnepicenter/iloa/blob/master/src/cmds/wp.js)
 
 Each module registers a command with yargs. The command string defines the command and arguments. The builder object defines our options. The handler function contains our command logic.
 
