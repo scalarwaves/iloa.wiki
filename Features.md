@@ -1,0 +1,12 @@
+- [Extensible](https://github.com/drawnepicenter/iloa/wiki/New-APIs)
+- Configuration file in your home directory called `.iloa.noon`
+- Access configuration settings by passing commands, setting flags, or just editing the configuration file manually
+- Sensible command line defaults and aliases
+- XML parsing and building with [xml2js](https://github.com/Leonidas-from-XIV/node-xml2js)
+- In-memory caching and other neat features handled by [good-guy-http](https://github.com/Schibsted-Tech-Polska/good-guy-http), which is based on [request](https://github.com/request/request)
+- Save data to [CSON](https://github.com/bevry/cson), JSON, [noon](https://github.com/monsterkodi/noon), Plist, XML, and YAML
+- Instant Answers and bang redirects from [DuckDuckGo](https://duckduckgo.com)
+- Most API functions from [Encyclopedia of Life](http://eol.org)
+- Alerts, Almanac, Astronomy, Conditions, Forecast, Geolookup, Hourly, Tide, and Webcams from [Weather Underground](http://www.wunderground.com)
+- Summaries and Full Articles from [Wikipedia](http://www.wikipedia.org)
+- Automatic rate-limiting for Weather Underground & Wolfram|Alpha
