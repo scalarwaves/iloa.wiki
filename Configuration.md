@@ -12,11 +12,11 @@ iloa subcommands:
 
 For single values like `verbose` you can just do `iloa config set verbose true`. For nested properties, use dot notation like so:
 
-    $ iloa config get wordsmith.lang
-    Option wordsmith.lang is english.
+    $ iloa config get wiki.intro
+    Option wiki.intro is true.
 
-    $ iloa config set onelook.links true
-    Set option onelook.links to true.
+    $ iloa config set wiki.intro true
+    Set option wiki.intro to true.
 
 #### Saving flags
 
