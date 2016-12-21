@@ -1,5 +1,3 @@
-## Weather Underground
-
 More info about weather than you could ever want! See the [API docs](https://www.wunderground.com/weather/api/d/docs) for detailed info.
 
 - For more about why Weather Underground's **BestForecast** is often superior to [National Weather Service](http://www.weather.gov/) data, see [About our data](https://www.wunderground.com/about/data).

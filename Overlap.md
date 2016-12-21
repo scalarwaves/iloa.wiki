@@ -1,5 +1,3 @@
-### Overlap
-
 There is some overlapping functionality internally between iloa commands and externally between [leximaven](https://github.com/drawnepicenter/leximaven) & iloa.
 
 - DuckDuckGo Instant Answers often return Wikipedia articles.

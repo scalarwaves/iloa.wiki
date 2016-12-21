@@ -1,12 +1,10 @@
-## Encyclopedia of Life
-
 From [eol.org](http://eol.org/about):
 
 Our knowledge of the many life-forms on Earth - of animals, plants, fungi, protists and bacteria - is scattered around the world in books, journals, databases, websites, specimen collections, and in the minds of people everywhere. Imagine what it would mean if this information could be gathered together and made available to everyone – anywhere – at a moment’s notice.
 
 **This dream is becoming a reality through the Encyclopedia of Life.**
 
-### EOL in iloa
+#### EOL in iloa
 
 Learning to use EOL with iloa takes a little work, their [API docs](http://eol.org/api) should help. Most commands take some kind of data identifier with a numeric value. Output is currently quite verbose, but informative.
 

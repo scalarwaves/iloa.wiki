@@ -1,4 +1,4 @@
-## DuckDuckGo Instant Answers
+#### Instant Answers
 
 DDG's API provides instant answers to arbitrary searches. In the case of a generalized term, a disambiguation will be returned:
 
