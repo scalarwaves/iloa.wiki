@@ -1,16 +1,241 @@
+
+# iloa
+
 iloa is a command line tool for gaining knowledge. It pretty prints the results in the terminal, and it can also export the results to [CSON](https://github.com/bevry/cson), JSON, [noon](https://github.com/monsterkodi/noon), Plist, XML, and YAML.
 
-#### Table of Contents
+## Table of Contents
 
-- [Completion](https://github.com/drawnepicenter/iloa/wiki/Completion)
-- [Configuration](https://github.com/drawnepicenter/iloa/wiki/Configuration)
-- [DuckDuckGo](https://github.com/drawnepicenter/iloa/wiki/DuckDuckGo)
-- [Encyclopedia of Life](https://github.com/drawnepicenter/iloa/wiki/EOL)
-- [Engine](https://github.com/drawnepicenter/iloa/wiki/Engine)
-- [FAQ](https://github.com/drawnepicenter/iloa/wiki/FAQ)
-- [Features](https://github.com/drawnepicenter/iloa/wiki/Features)
-- [New APIs](https://github.com/drawnepicenter/iloa/wiki/New-APIs)
-- [Overlap](https://github.com/drawnepicenter/iloa/wiki/Overlap)
-- [Weather Underground](https://github.com/drawnepicenter/iloa/wiki/WeatherUnderground)
-- [Wikipedia](https://github.com/drawnepicenter/iloa/wiki/Wikipedia)
-- [Wolfram|Alpha](https://github.com/drawnepicenter/iloa/wiki/WolframAlpha)
+-   [Project Status](https://github.com/drawnepicenter/iloa/blob/master/README.md#iloa)
+-   [Introduction](https://github.com/drawnepicenter/iloa/blob/master/README.md#introduction)
+-   [Installation](https://github.com/drawnepicenter/iloa/blob/master/README.md#installation)
+-   [Usage](https://github.com/drawnepicenter/iloa/blob/master/README.md#usage)
+-   [Resources](https://github.com/drawnepicenter/iloa/blob/master/README.md#resources)
+-   [Contributing](https://github.com/drawnepicenter/iloa/blob/master/CONTRIBUTING.md)
+-   [Gratitude](https://github.com/drawnepicenter/iloa/blob/master/README.md#gratitude)
+-   [Extras](https://github.com/drawnepicenter/iloa/blob/master/README.md#extras)
+-   [Completion](#completion)
+    -   [Bash instructions](#bash-instructions)
+    -   [Zsh instructions](#zsh-instructions)
+-   [Configuration](#configuration)
+    -   [Examples](#examples)
+    -   [Saving flags](#saving-flags)
+    -   [Editing](#editing)
+-   [DuckDuckGo Instant Answers](#duckduckgo-instant-answers)
+-   [Engine](#engine)
+-   [Encyclopedia of Life](#encyclopedia-of-life)
+    -   [EOL in iloa](#eol-in-iloa)
+-   [Frequently (or Never) Asked Questions](#frequently-or-never-asked-questions)
+    -   [What is noon?](#what-is-noon)
+-   [Features](#features)
+-   [New APIs](#new-apis)
+-   [Overlap](#overlap)
+-   [Weather Underground](#weather-underground)
+-   [Wikipedia](#wikipedia)
+-   [Wolfram|Alpha](#wolframalpha)
+
+## Completion
+
+iloa command: **completion**, **comp**
+
+### Bash instructions
+
+Run `iloa comp >> ~/.bashrc`, then `source ~/.bashrc` to enable shell completion for iloa commands and options.
+
+### Zsh instructions
+
+To Zsh read your bash script, add to `~/.zshrc`:
+`autoload bashcompinit`
+`bashcompinit`
+
+Now run `iloa comp >> ~/.zshrc` and `source ~/.zshrc`.
+
+## Configuration
+
+iloa can get and set values in the configuration file once it's been initialized. iloa uses the [dotty](https://github.com/deoxxa/dotty) library to allow dot notation for nested values. See the [FAQ](#frequently-or-never-asked-questions) for why I chose [noon](https://github.com/monsterkodi/noon) for the configuration file format.
+
+iloa command: **configuration**, **config**, **conf**
+
+iloa subcommands:
+
+-   **init** - Creates configuration file in home directory (~/.iloa.noon)
+-   **get** - Gets a value for a given key. Accepts dot notation for nested values.
+-   **set** - Sets a given key to a given value. Accepts dot notation for nested values.
+
+### Examples
+
+For single values like `verbose` you can just do `iloa config set verbose true`. For nested properties, use dot notation like so:
+
+```
+$ iloa config get wiki.intro
+Option wiki.intro is true.
+
+$ iloa config set wiki.intro true
+Set option wiki.intro to true.
+```
+
+### Saving flags
+
+By default, the **merge** option is set to _true_, so CLI flags will be merged with the configuration from file. If you pass -s|--save with this, the config file will be overwritten with the current flags. If **merge** is set to _false_, the config file will always be used and --save won't work. To restore all defaults run `iloa config init --force`.
+
+### Editing
+
+Refer to the [noon](https://github.com/monsterkodi/noon) syntax guide. When editing the configuration file manually, please remember that empty strings are denoted by two pipes: || and 2 or more spaces separate keys from values.
+
+## DuckDuckGo Instant Answers
+
+DDG's API provides instant answers to arbitrary searches. In the case of a generalized term, a disambiguation will be returned:
+
+```
+iloa ddg tool
+```
+
+Like Wikipedia, parentheses around a classification indicate specific articles, like so:
+
+```
+iloa ddg 'Tool (band)'
+```
+
+-   [Bangs](https://duckduckgo.com/bang) - DuckDuckGo's API also accepts bang redirects to over 8 thousand sites with a query interface. Example:
+
+      iloa duck '!songmeaning Tool'
+
+...redirects to songmeanings.com query for the band Tool.
+
+You can contribute to better instant answers with the [DuckDuckHack](https://duckduckhack.com/) platform and join the community at [duck.co](https://duck.co/).
+
+## Engine
+
+-   [chalk](https://github.com/chalk/chalk), [ora](https://github.com/sindresorhus/ora), and [yargonaut](https://github.com/nexdrew/yargonaut) are used to style the terminal output.
+-   [moment](https://github.com/moment/moment) manipulates timestamps for rate limiting.
+-   [good-guy-http](https://github.com/Schibsted-Tech-Polska/good-guy-http) gets and caches HTTP requests.
+-   [yargs](https://github.com/yargs/yargs) is used for creating the CLI.
+-   [xml2js](https://github.com/Leonidas-from-XIV/node-xml2js) is used for XML format, and [noon](https://github.com/monsterkodi/noon) is used for all other formats.
+
+## Encyclopedia of Life
+
+From [eol.org](http://eol.org/about):
+
+Our knowledge of the many life-forms on Earth - of animals, plants, fungi, protists and bacteria - is scattered around the world in books, journals, databases, websites, specimen collections, and in the minds of people everywhere. Imagine what it would mean if this information could be gathered together and made available to everyone – anywhere – at a moment’s notice.
+
+**This dream is becoming a reality through the Encyclopedia of Life.**
+
+### EOL in iloa
+
+Learning to use EOL with iloa takes a little work, their [API docs](http://eol.org/api) should help. Most commands take some kind of data identifier with a numeric value. Output is currently quite verbose, but informative.
+
+iloa command: eol
+
+EOL Subcommands:
+
+-   **collection**, **collect**, **col** returns all metadata about a particular collection and the items it contains indexed by EOL
+-   **entry** gives access to a single hierarchy indexed by EOL and its internal relationships
+-   **hierarchy**, **hier**, **ha** given a hierarchy identifier, this method returns metadata about the hierarchy and lists the root taxa
+-   **info** ping service status and lists the identifiers for all hierarchies supplied by content partners
+-   **metadata**, **meta**, **md** returns all metadata about a particular data object (text, image or video) indexed by EOL
+-   **page**, **pg** takes an EOL page identifier and returns the scientific name for that page, and optionally returns information about common names, media (text, images and videos), and references to the hierarchies which recognize the taxon described on the page
+-   **searchby**, **provider**, **sbp** get the EOL page IDs given a provider's hierarchy_id and the provider's own unique identifier
+-   **search**, **query**, **match** given a value for a specific element (e.g. scientific name=Homo sapiens), returns a paginated list of the EOL pages containing the search term
+
+Not implemented:
+
+-   **hierarchy_entries_descendants** Couldn't find any IDs that gave descendant data
+
+## Frequently (or Never) Asked Questions
+
+### What is noon?
+
+[noon](https://github.com/monsterkodi/noon), or 'nother ordinary object notation, is a human-readable data format created by [monsterkodi](https://github.com/monsterkodi). Despite noon being very new, I decided to use it for Leximaven's configuration file because it is incredibly terse, even more so than [hjson](http://hjson.org) and [cson](https://github.com/bevry/cson). This is me supporting a young project that I would like to see get wider recognition. It also makes it dead simple to load and save cson, json, plist, and yaml.
+
+## Features
+
+-   [Extensible](#new-apis)
+-   Configuration file in your home directory called `.iloa.noon`
+-   Access configuration settings by passing commands, setting flags, or just editing the configuration file manually
+-   Sensible command line defaults and aliases
+-   XML parsing and building with [xml2js](https://github.com/Leonidas-from-XIV/node-xml2js)
+-   In-memory caching and other neat features handled by [good-guy-http](https://github.com/Schibsted-Tech-Polska/good-guy-http), which is based on [request](https://github.com/request/request)
+-   Save data to [CSON](https://github.com/bevry/cson), JSON, [noon](https://github.com/monsterkodi/noon), Plist, XML, and YAML
+-   Instant Answers and bang redirects from [DuckDuckGo](https://duckduckgo.com)
+-   Most API functions from [Encyclopedia of Life](http://eol.org)
+-   Alerts, Almanac, Astronomy, Conditions, Forecast, Geolookup, Hourly, Tide, and Webcams from [Weather Underground](http://www.wunderground.com)
+-   Summaries and Full Articles from [Wikipedia](http://www.wikipedia.org)
+-   Computations from [Wolfram|Alpha](http://www.wolframalpha.com)
+-   Automatic rate-limiting for Weather Underground & Wolfram|Alpha
+
+## New APIs
+
+Adding new APIs to iloa is pretty straightforward. Look at the docs for [yargs](https://github.com/yargs/yargs) to understand the module format. Wikipedia has the simplest API, so it's a good example of how to implement a new module.
+
+-   [wp.js](https://github.com/drawnepicenter/iloa/blob/master/src/cmds/wp.js)
+
+Each module registers a command with yargs. The command string defines the command and arguments. The builder object defines our options. The handler function contains our command logic.
+
+After configuration checks and theme loading, we assemble the URL from the parsed arguments, `argv`. `good-guy-http` fetches the JSON response. For each piece of data that is printed in the console, the same data is added to the `tofile` object. If `--out` is specified, this object is passed to `tools.outFile` which is then encoded and saved. Finally, if `--save` is specified, options are saved to configuration.
+
+## Overlap
+
+There is some overlapping functionality internally between iloa commands and externally between [leximaven](https://github.com/drawnepicenter/leximaven) & iloa.
+
+-   DuckDuckGo Instant Answers often return Wikipedia articles.
+
+-   Wolfram|Alpha can perform many of the same functions that [leximaven](https://github.com/drawnepicenter/leximaven) can, such as definitions, related words, acronyms, anagrams, pattern matching, and rhymes.
+
+## Weather Underground
+
+More info about weather than you could ever want! See the [API docs](https://www.wunderground.com/weather/api/d/docs) for detailed info.
+
+-   For more about why Weather Underground's **BestForecast** is often superior to [National Weather Service](http://www.weather.gov/) data, see [About our data](https://www.wunderground.com/about/data).
+-   Much of the data is provided by [Personal Weather Stations](https://www.wunderground.com/weatherstation/).
+-   A list of [Airport Codes](https://www.world-airport-codes.com/) is useful for some features
+-   [VTEC Info](http://www.nws.noaa.gov/os/vtec/pdfs/VTEC_explanation6.pdf), [US Severe Weather Map](http://www.wunderground.com/severe.asp) & [Euro Severe Weather Map](http://www.wunderground.com/severe/europe.html) for Wunderground alerts
+
+Implemented features:
+
+-   **Alerts**
+-   **Almanac**
+-   **Astronomy**
+-   **Current Conditions**
+-   **Forecast**
+-   **Forecast 10-day**
+-   **Geolookup**
+-   **Hourly forecast**
+-   **Hourly 10-day**
+-   **Tide**
+-   **Webcams**
+
+Not implemented:
+
+-   **Current Hurricane**
+-   **History**
+-   **Planner**
+-   **Radar/Satellite**
+-   **Yesterday**
+
+API Limits:
+
+-   500/day
+-   10/minute
+
+## Wikipedia
+
+A quick-and-dirty way to get just the article summary (flag -i/--intro) or the full article in MediaWiki markup. See the [API docs](https://www.mediawiki.org/wiki/API:Main_page) for more info.
+
+## Wolfram|Alpha
+
+W|A is a computational knowledge engine written in the Wolfram language which is written in Wolfram's Mathematica language. This makes it possible to search complex scientific concepts in free-form natural language. Example:
+
+```
+iloa wa 'doppler shift'
+```
+
+...returns the formula for calculating the change in pitch based on the formula:
+
+```
+f_o/f_s = c/(c+v_s)
+```
+
+...where f_o/f_s (frequency reduction factor), c is the speed of sound (340.3 m/s) and v_s is the speed of source away from the observer (10 m/s). The results include an image file link for the rendered LaTeX equation and an audio clip of the calculation on a sine wave.
+
+API Limit:
+
+-   2000/month, caching results not allowed.
