@@ -83,16 +83,18 @@ Refer to the [noon](https://github.com/monsterkodi/noon) syntax guide. When edit
 
 ## DuckDuckGo Instant Answers
 
+iloa command: **duckduckgo**, **duck**, **dg**
+
 DDG's API provides instant answers to arbitrary searches. In the case of a generalized term, a disambiguation will be returned:
 
 ```
-iloa ddg tool
+iloa duck tool
 ```
 
 Like Wikipedia, parentheses around a classification indicate specific articles, like so:
 
 ```
-iloa ddg 'Tool (band)'
+iloa duck 'Tool (band)'
 ```
 
 -   [Bangs](https://duckduckgo.com/bang) - DuckDuckGo's API also accepts bang redirects to over 8 thousand sites with a query interface. Example:
@@ -123,7 +125,7 @@ Our knowledge of the many life-forms on Earth - of animals, plants, fungi, proti
 
 Learning to use EOL with iloa takes a little work, their [API docs](http://eol.org/api) should help. Most commands take some kind of data identifier with a numeric value. Output is currently quite verbose, but informative.
 
-iloa command: eol
+iloa command: **eol**, **life**
 
 EOL Subcommands:
 
@@ -145,6 +147,10 @@ Not implemented:
 ### What is noon?
 
 [noon](https://github.com/monsterkodi/noon), or 'nother ordinary object notation, is a human-readable data format created by [monsterkodi](https://github.com/monsterkodi). Despite noon being very new, I decided to use it for Leximaven's configuration file because it is incredibly terse, even more so than [hjson](http://hjson.org) and [cson](https://github.com/bevry/cson). This is me supporting a young project that I would like to see get wider recognition. It also makes it dead simple to load and save cson, json, plist, and yaml.
+
+### What do you mean by gaining knowledge?
+
+Though this tool may be limited in some ways, it is not biased. Knowledge comes in many forms. I encourage you to seek other knowledge outside of this tool. There is no ultimate authority.
 
 ## Features
 
@@ -182,9 +188,12 @@ There is some overlapping functionality internally between iloa commands and ext
 
 ## Weather Underground
 
+iloa command: **weather**, **wunder**, **wu**
+
 More info about weather than you could ever want! See the [API docs](https://www.wunderground.com/weather/api/d/docs) for detailed info.
 
--   For more about why Weather Underground's **BestForecast** is often superior to [National Weather Service](http://www.weather.gov/) data, see [About our data](https://www.wunderground.com/about/data).
+-   Control what data you get with the --features | -e flag. If you're limited to 10 requests a minute, do `iloa weather -e alerts,almanac,astronomy,conditions,forecast10day,geolookup,hourly10day,tide,webcams KTPF` as one request!
+-   For more about why Weather Underground's **BestForecast** is often superior to [National Weather Service](http://www.weather.gov/) data, see [Weather Underground's About our data](https://www.wunderground.com/about/data).
 -   Much of the data is provided by [Personal Weather Stations](https://www.wunderground.com/weatherstation/).
 -   A list of [Airport Codes](https://www.world-airport-codes.com/) is useful for some features
 -   [VTEC Info](http://www.nws.noaa.gov/os/vtec/pdfs/VTEC_explanation6.pdf), [US Severe Weather Map](http://www.wunderground.com/severe.asp) & [Euro Severe Weather Map](http://www.wunderground.com/severe/europe.html) for Wunderground alerts
@@ -218,14 +227,18 @@ API Limits:
 
 ## Wikipedia
 
-A quick-and-dirty way to get just the article summary (flag -i/--intro) or the full article in MediaWiki markup. See the [API docs](https://www.mediawiki.org/wiki/API:Main_page) for more info.
+iloa command: **wikipedia**, **wiki**, **wp**
+
+A quick-and-dirty way to get just the article summary (flag -i/--intro) or the full article in MediaWiki markup. You could then pipe the MediaWiki markup into something like [pandoc](https://github.com/jgm/pandoc). See the [API docs](https://www.mediawiki.org/wiki/API:Main_page) for more info.
 
 ## Wolfram|Alpha
+
+iloa command: **wolfram**, **wolf**, **wa**
 
 W|A is a computational knowledge engine written in the Wolfram language which is written in Wolfram's Mathematica language. This makes it possible to search complex scientific concepts in free-form natural language. Example:
 
 ```
-iloa wa 'doppler shift'
+iloa wolf 'doppler shift'
 ```
 
 ...returns the formula for calculating the change in pitch based on the formula:
