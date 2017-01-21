@@ -57,9 +57,9 @@ iloa command: **configuration**, **config**, **conf**
 
 iloa subcommands:
 
--   **init** - Creates configuration file in home directory (~/.iloa.noon)
--   **get** - Gets a value for a given key. Accepts dot notation for nested values.
--   **set** - Sets a given key to a given value. Accepts dot notation for nested values.
+-   **init**, **i** - Creates configuration file in home directory (~/.iloa.noon)
+-   **get**, **g** - Gets a value for a given key. Accepts dot notation for nested values.
+-   **set**, **s** - Sets a given key to a given value. Accepts dot notation for nested values.
 
 ### Examples
 
@@ -130,13 +130,13 @@ iloa command: **eol**, **life**
 EOL Subcommands:
 
 -   **collection**, **collect**, **col** returns all metadata about a particular collection and the items it contains indexed by EOL
--   **entry** gives access to a single hierarchy indexed by EOL and its internal relationships
--   **hierarchy**, **hier**, **ha** given a hierarchy identifier, this method returns metadata about the hierarchy and lists the root taxa
--   **info** ping service status and lists the identifiers for all hierarchies supplied by content partners
+-   **entry**, **en** gives access to a single hierarchy indexed by EOL and its internal relationships
+-   **hierarchy**, **hier**, **hi** given a hierarchy identifier, this method returns metadata about the hierarchy and lists the root taxa
+-   **info**, **i** ping service status and lists the identifiers for all hierarchies supplied by content partners
 -   **metadata**, **meta**, **md** returns all metadata about a particular data object (text, image or video) indexed by EOL
 -   **page**, **pg** takes an EOL page identifier and returns the scientific name for that page, and optionally returns information about common names, media (text, images and videos), and references to the hierarchies which recognize the taxon described on the page
--   **searchby**, **provider**, **sbp** get the EOL page IDs given a provider's hierarchy_id and the provider's own unique identifier
--   **search**, **query**, **match** given a value for a specific element (e.g. scientific name=Homo sapiens), returns a paginated list of the EOL pages containing the search term
+-   **provider**, **pro**, **by** get the EOL page IDs given a provider's hierarchy_id and the provider's own unique identifier
+-   **search**, **match**, **query**, **se** given a value for a specific element (e.g. scientific name=Homo sapiens), returns a paginated list of the EOL pages containing the search term
 
 Not implemented:
 
@@ -146,7 +146,7 @@ Not implemented:
 
 ### What is noon?
 
-[noon](https://github.com/monsterkodi/noon), or 'nother ordinary object notation, is a human-readable data format created by [monsterkodi](https://github.com/monsterkodi). Despite noon being very new, I decided to use it for Leximaven's configuration file because it is incredibly terse, even more so than [hjson](http://hjson.org) and [cson](https://github.com/bevry/cson). This is me supporting a young project that I would like to see get wider recognition. It also makes it dead simple to load and save cson, json, plist, and yaml.
+[noon](https://github.com/monsterkodi/noon), or 'nother ordinary object notation, is a human-readable data format created by [monsterkodi](https://github.com/monsterkodi). Despite noon being very new, I decided to use it for leximaven's configuration file because it is incredibly terse, even more so than [hjson](http://hjson.org) and [cson](https://github.com/bevry/cson). This is me supporting a young project that I would like to see get wider recognition. It also makes it dead simple to load and save cson, json, plist, and yaml.
 
 ### What do you mean by gaining knowledge?
 
