@@ -7,6 +7,7 @@ iloa is a command line tool for gaining knowledge. It pretty prints the results 
 
 -   [Project Status](https://github.com/drawnepicenter/iloa/blob/master/README.md#iloa)
 -   [Introduction](https://github.com/drawnepicenter/iloa/blob/master/README.md#introduction)
+-   [Platform](https://github.com/drawnepicenter/iloa/blob/master/README.md#platform)
 -   [Installation](https://github.com/drawnepicenter/iloa/blob/master/README.md#installation)
 -   [Usage](https://github.com/drawnepicenter/iloa/blob/master/README.md#usage)
 -   [Resources](https://github.com/drawnepicenter/iloa/blob/master/README.md#resources)
@@ -172,7 +173,7 @@ Though this tool may be limited in some ways, it is not biased. Knowledge comes 
 
 Adding new APIs to iloa is pretty straightforward. Look at the docs for [yargs](https://github.com/yargs/yargs) to understand the module format. Wikipedia has the simplest API, so it's a good example of how to implement a new module.
 
--   [wp.js](https://github.com/drawnepicenter/iloa/blob/master/src/cmds/wp.js)
+-   [wp.js](https://github.com/drawnepicenter/iloa/blob/master/src/commands/wikipedia.js)
 
 Each module registers a command with yargs. The command string defines the command and arguments. The builder object defines our options. The handler function contains our command logic.
 
