@@ -54,7 +54,7 @@ Now run `iloa comp >> ~/.zshrc` and `source ~/.zshrc`.
 
 ## Configuration
 
-iloa can get and set values in the configuration file once it's been initialized. iloa uses the [dotty](https://github.com/deoxxa/dotty) library to allow dot notation for nested values. See the [FAQ](#frequently-or-never-asked-questions) for why I chose [noon](https://github.com/monsterkodi/noon) for the configuration file format.
+iloa can get and set values in the configuration file once it's been initialized. iloa uses the [dot-prop](https://github.com/sindresorhus/dot-prop) library to allow dot notation for nested values. See the [FAQ](#frequently-or-never-asked-questions) for why I chose [noon](https://github.com/monsterkodi/noon) for the configuration file format.
 
 iloa command: **configuration**, **config**, **conf**
 
